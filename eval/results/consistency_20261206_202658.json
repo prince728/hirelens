@@ -1,0 +1,114 @@
+{
+  "file": "Prince_Gupta_Resume.pdf",
+  "summary": {
+    "total_runs": 10,
+    "ok": 5,
+    "errors": 5,
+    "needed_retry": 4,
+    "max_attempts_used": 3,
+    "skills_per_run": {
+      "min": 0,
+      "max": 5,
+      "mean": 1.6
+    },
+    "mean_skill_similarity": 0.21,
+    "stable_skills": [],
+    "unstable_skills": {
+      "express.js": "1/5",
+      "node.js": "1/5",
+      "react.js": "3/5",
+      "responsive web design": "1/5",
+      "tailwind css": "2/5"
+    },
+    "total_unverified": 0,
+    "mean_seconds": 78.2
+  },
+  "runs": [
+    {
+      "status": "ok",
+      "attempts": 2,
+      "seconds": 64.80128192901611,
+      "skills": [],
+      "projects": 0,
+      "experience": 0,
+      "verified": 0,
+      "unverified": 0
+    },
+    {
+      "status": "error",
+      "error": "ParseError: Could not parse the resume after 3 attempts. Last problem: the model returned an empty resume",
+      "seconds": 96.3918673992157
+    },
+    {
+      "status": "ok",
+      "attempts": 3,
+      "seconds": 96.43357419967651,
+      "skills": [],
+      "projects": 0,
+      "experience": 0,
+      "verified": 0,
+      "unverified": 0
+    },
+    {
+      "status": "error",
+      "error": "ParseError: Could not parse the resume after 3 attempts. Last problem: the model returned an empty resume",
+      "seconds": 109.02349829673767
+    },
+    {
+      "status": "ok",
+      "attempts": 1,
+      "seconds": 35.073235273361206,
+      "skills": [
+        "express.js",
+        "node.js",
+        "react.js",
+        "responsive web design",
+        "tailwind css"
+      ],
+      "projects": 2,
+      "experience": 0,
+      "verified": 7,
+      "unverified": 0
+    },
+    {
+      "status": "error",
+      "error": "ParseError: Could not parse the resume after 3 attempts. Last problem: BadRequestError: Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for mor",
+      "seconds": 95.75578093528748
+    },
+    {
+      "status": "ok",
+      "attempts": 2,
+      "seconds": 58.590046405792236,
+      "skills": [
+        "react.js",
+        "tailwind css"
+      ],
+      "projects": 2,
+      "experience": 0,
+      "verified": 4,
+      "unverified": 0
+    },
+    {
+      "status": "ok",
+      "attempts": 3,
+      "seconds": 76.24528622627258,
+      "skills": [
+        "react.js"
+      ],
+      "projects": 2,
+      "experience": 0,
+      "verified": 3,
+      "unverified": 0
+    },
+    {
+      "status": "error",
+      "error": "ParseError: Could not parse the resume after 3 attempts. Last problem: the model returned an empty resume",
+      "seconds": 67.6170597076416
+    },
+    {
+      "status": "error",
+      "error": "ParseError: Could not parse the resume after 3 attempts. Last problem: the model returned an empty resume",
+      "seconds": 82.3824815750122
+    }
+  ]
+}

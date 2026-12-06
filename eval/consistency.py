@@ -4,11 +4,14 @@ Usage (from the project root):
     uv run python -m eval.consistency data/Prince_Gupta_Resume.pdf 10
 
 It reports:
-  - how many runs failed or came back empty
+  - how many runs succeeded, how many needed a retry, and how many failed after all attempts
   - how many skills each run found
   - how similar the skill lists are between runs (Jaccard, 1.0 = identical)
   - which skills appear in every run and which come and go
   - how much of the evidence was verified in each run
+
+Retries hide blank or invalid answers from the final result, so the retry count is the
+honest measure of how unreliable the model is.
 
 Only skill names and counts are saved (no contact details), so the result file is safe to commit.
 """
@@ -22,16 +25,11 @@ from itertools import combinations
 from pathlib import Path
 
 from app.parsing.extract import extract_text
-from app.parsing.parser import parse_resume_text
+from app.parsing.parser import parse_with_retries
 from app.parsing.verify import UNVERIFIED, VERIFIED, verify_resume
-from app.schemas.resume import Resume
 
-PAUSE_SECONDS = 2
+PAUSE_SECONDS = 2 
 RESULTS_DIR = Path("eval/results")
-
-
-def is_empty(resume: Resume) -> bool:
-    return not (resume.skills or resume.projects or resume.experience or resume.education)
 
 
 def jaccard(a: set[str], b: set[str]) -> float:
@@ -41,20 +39,26 @@ def jaccard(a: set[str], b: set[str]) -> float:
 
 
 def run_once(text: str) -> dict:
-    """One parse. Never raises: failures are recorded so one bad run doesn't stop the eval."""
+    """One parse. Never raises: failures are recorded so one bad run doesn't stop the eval.
+
+    parse_with_retries never returns an empty resume (it retries, then raises), so a run
+    is either "ok" or "error".
+    """
     start = time.time()
     try:
-        resume = parse_resume_text(text)
-    except Exception as e: 
-        return {"status": "error", "error": f"{type(e).__name__}: {str(e)[:200]}", "seconds": time.time() - start}
+        resume, attempts = parse_with_retries(text)
+    except Exception as e:  
+        return {
+            "status": "error",
+            "error": f"{type(e).__name__}: {str(e)[:200]}",
+            "seconds": time.time() - start,
+        }
 
     seconds = time.time() - start
-    if is_empty(resume):
-        return {"status": "empty", "seconds": seconds}
-
     report = verify_resume(resume, text)
     return {
         "status": "ok",
+        "attempts": attempts,
         "seconds": seconds,
         "skills": sorted({s.name.strip().lower() for s in resume.skills}),
         "projects": len(resume.projects),
@@ -69,14 +73,19 @@ def summarize(runs: list[dict]) -> dict:
     summary = {
         "total_runs": len(runs),
         "ok": len(ok),
-        "empty": sum(r["status"] == "empty" for r in runs),
         "errors": sum(r["status"] == "error" for r in runs),
+        "needed_retry": sum(r["attempts"] > 1 for r in ok),
+        "max_attempts_used": max((r["attempts"] for r in ok), default=0),
     }
     if not ok:
         return summary
 
     counts = [len(r["skills"]) for r in ok]
-    summary["skills_per_run"] = {"min": min(counts), "max": max(counts), "mean": round(sum(counts) / len(counts), 1)}
+    summary["skills_per_run"] = {
+        "min": min(counts),
+        "max": max(counts),
+        "mean": round(sum(counts) / len(counts), 1),
+    }
 
     sets = [set(r["skills"]) for r in ok]
     if len(sets) > 1:
@@ -87,7 +96,9 @@ def summarize(runs: list[dict]) -> dict:
 
     freq = Counter(skill for s in sets for skill in s)
     summary["stable_skills"] = sorted(k for k, v in freq.items() if v == len(ok))
-    summary["unstable_skills"] = {k: f"{v}/{len(ok)}" for k, v in sorted(freq.items()) if v < len(ok)}
+    summary["unstable_skills"] = {
+        k: f"{v}/{len(ok)}" for k, v in sorted(freq.items()) if v < len(ok)
+    }
 
     summary["total_unverified"] = sum(r["unverified"] for r in ok)
     summary["mean_seconds"] = round(sum(r["seconds"] for r in runs) / len(runs), 1)
@@ -96,14 +107,18 @@ def summarize(runs: list[dict]) -> dict:
 
 def print_summary(path: str, summary: dict, runs: list[dict]) -> None:
     print(f"\nConsistency eval: {path}")
-    print(f"Runs: {summary['total_runs']}   ok: {summary['ok']}   empty: {summary['empty']}   errors: {summary['errors']}")
+    print(
+        f"Runs: {summary['total_runs']}   ok: {summary['ok']}   "
+        f"needed a retry: {summary['needed_retry']}   errors: {summary['errors']}"
+    )
 
     print("\nPer run:")
     for i, r in enumerate(runs, 1):
         if r["status"] == "ok":
-            print(f"  {i:>2}. ok     skills={len(r['skills']):<3} verified={r['verified']:<3} unverified={r['unverified']:<3} {r['seconds']:.1f}s")
-        elif r["status"] == "empty":
-            print(f"  {i:>2}. EMPTY  (valid but nothing extracted)")
+            print(
+                f"  {i:>2}. ok     attempt={r['attempts']}  skills={len(r['skills']):<3} "
+                f"verified={r['verified']:<3} unverified={r['unverified']:<3} {r['seconds']:.1f}s"
+            )
         else:
             print(f"  {i:>2}. ERROR  {r['error']}")
 
@@ -120,6 +135,7 @@ def print_summary(path: str, summary: dict, runs: list[dict]) -> None:
         for name, seen in summary["unstable_skills"].items():
             print(f"  {name}: {seen}")
     print(f"Unverified evidence across all runs: {summary['total_unverified']}")
+    print(f"Most attempts any run needed: {summary['max_attempts_used']}")
 
 
 def main() -> None:

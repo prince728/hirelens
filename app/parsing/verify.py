@@ -54,10 +54,12 @@ class VerificationReport:
         return len(self.results)
 
     @property
-    def verified_rate(self) -> float:
-        """Share of items WITH evidence whose evidence was found in the text."""
+    def verified_rate(self) -> float | None:
+        """Share of items WITH evidence whose evidence was found. None if no item gave evidence."""
         with_evidence = self.count(VERIFIED) + self.count(UNVERIFIED)
-        return self.count(VERIFIED) / with_evidence if with_evidence else 1.0
+        if with_evidence == 0:
+            return None
+        return self.count(VERIFIED) / with_evidence
 
 
 def _check(evidence: str, normalized_text: str) -> str:
@@ -119,8 +121,12 @@ def scan_for_injection(source_text: str) -> list[str]:
 def print_report(report: VerificationReport) -> None:
     for kind in ("skill", "project", "experience"):
         items = [r for r in report.results if r.kind == kind]
-        if not items:
-            continue
+    if report.total == 0:
+        print("\nNothing to verify: no skills, projects or jobs were extracted.")
+    elif report.verified_rate is None:
+        print("\nNo item gave evidence, so nothing could be checked.")
+    else:
+        print(f"\nEvidence found in resume: {report.verified_rate:.0%} of items that gave evidence")
         print(
             f"{kind:<11} total={len(items):<3} "
             f"verified={report.count(VERIFIED, kind):<3} "
