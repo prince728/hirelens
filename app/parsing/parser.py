@@ -73,14 +73,14 @@ prompt = ChatPromptTemplate.from_messages(
 
 
 @lru_cache(maxsize=2)
-def build_chain(method: str = "function_calling") -> Runnable:
+def build_chain(method: str = "json_schema") -> Runnable:
     """Build the chain once per method and reuse it."""
     llm = get_llm()
     return prompt | llm.with_structured_output(Resume, method=method)
 
 
 
-def parse_with_retries(text: str, method: str = "function_calling") -> tuple[Resume, int]:
+def parse_with_retries(text: str, method: str = "json_schema") -> tuple[Resume, int]:
     """Parse resume text. Returns (resume, attempts_used). Raises ParseError if every attempt fails."""
     if not text or not text.strip():
         raise ParseError("Resume text is empty, nothing to parse.")
@@ -116,12 +116,12 @@ def parse_with_retries(text: str, method: str = "function_calling") -> tuple[Res
     raise ParseError(f"Could not parse the resume after {MAX_ATTEMPTS} attempts. Last problem: {last_problem}")
 
 
-def parse_resume_text(text: str, method: str = "function_calling") -> Resume:
+def parse_resume_text(text: str, method: str = "json_schema") -> Resume:
     resume, _ = parse_with_retries(text, method)
     return resume
 
 
-def parse_resume(path: str | Path, method: str = "function_calling") -> Resume:
+def parse_resume(path: str | Path, method: str = "json_schema") -> Resume:
     return parse_resume_text(extract_text(path), method)
 
 

@@ -1,0 +1,121 @@
+{
+  "file": "Prince_Gupta_Resume.pdf",
+  "summary": {
+    "total_runs": 5,
+    "ok": 5,
+    "errors": 0,
+    "needed_retry": 2,
+    "max_attempts_used": 2,
+    "skills_per_run": {
+      "min": 0,
+      "max": 15,
+      "mean": 6.0
+    },
+    "mean_skill_similarity": 0.267,
+    "stable_skills": [],
+    "unstable_skills": {
+      "docker": "1/5",
+      "express.js": "3/5",
+      "full-stack web development": "1/5",
+      "git": "1/5",
+      "groq ai api": "1/5",
+      "jwt authentication": "2/5",
+      "mongodb": "2/5",
+      "node.js": "3/5",
+      "postgresql": "2/5",
+      "prisma orm": "1/5",
+      "react.js": "3/5",
+      "redis": "1/5",
+      "responsive web design": "3/5",
+      "rest apis": "3/5",
+      "tailwind css": "3/5"
+    },
+    "total_unverified": 0,
+    "mean_seconds": 41.8
+  },
+  "runs": [
+    {
+      "status": "ok",
+      "attempts": 1,
+      "seconds": 7.472582101821899,
+      "skills": [],
+      "projects": 2,
+      "experience": 0,
+      "verified": 2,
+      "unverified": 0
+    },
+    {
+      "status": "ok",
+      "attempts": 2,
+      "seconds": 72.71658229827881,
+      "skills": [
+        "express.js",
+        "node.js",
+        "react.js",
+        "responsive web design",
+        "rest apis",
+        "tailwind css"
+      ],
+      "projects": 2,
+      "experience": 0,
+      "verified": 7,
+      "unverified": 0
+    },
+    {
+      "status": "ok",
+      "attempts": 1,
+      "seconds": 38.244040966033936,
+      "skills": [],
+      "projects": 0,
+      "experience": 0,
+      "verified": 0,
+      "unverified": 0
+    },
+    {
+      "status": "ok",
+      "attempts": 2,
+      "seconds": 55.577314376831055,
+      "skills": [
+        "express.js",
+        "jwt authentication",
+        "mongodb",
+        "node.js",
+        "postgresql",
+        "react.js",
+        "responsive web design",
+        "rest apis",
+        "tailwind css"
+      ],
+      "projects": 0,
+      "experience": 0,
+      "verified": 8,
+      "unverified": 0
+    },
+    {
+      "status": "ok",
+      "attempts": 1,
+      "seconds": 35.143818378448486,
+      "skills": [
+        "docker",
+        "express.js",
+        "full-stack web development",
+        "git",
+        "groq ai api",
+        "jwt authentication",
+        "mongodb",
+        "node.js",
+        "postgresql",
+        "prisma orm",
+        "react.js",
+        "redis",
+        "responsive web design",
+        "rest apis",
+        "tailwind css"
+      ],
+      "projects": 2,
+      "experience": 0,
+      "verified": 9,
+      "unverified": 0
+    }
+  ]
+}

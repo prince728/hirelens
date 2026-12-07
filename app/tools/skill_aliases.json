@@ -1,0 +1,248 @@
+{
+    "React": [
+        "react",
+        "react.js",
+        "reactjs",
+        "react js"
+    ],
+    "Next.js": [
+        "next",
+        "next.js",
+        "nextjs"
+    ],
+    "Vue.js": [
+        "vue",
+        "vue.js",
+        "vuejs"
+    ],
+    "Angular": [
+        "angular"
+    ],
+    "Svelte": [
+        "svelte",
+        "sveltekit"
+    ],
+    "Redux": [
+        "redux"
+    ],
+    "Node.js": [
+        "node",
+        "node.js",
+        "nodejs"
+    ],
+    "Express.js": [
+        "express",
+        "express.js",
+        "expressjs"
+    ],
+    "Tailwind CSS": [
+        "tailwind",
+        "tailwindcss",
+        "tailwind css"
+    ],
+    "Bootstrap": [
+        "bootstrap"
+    ],
+    "Material UI": [
+        "mui",
+        "material ui",
+        "material-ui"
+    ],
+    "HTML": [
+        "html",
+        "html5"
+    ],
+    "CSS": [
+        "css",
+        "css3"
+    ],
+    "JavaScript": [
+        "javascript",
+        "js",
+        "java script",
+        "ecmascript"
+    ],
+    "TypeScript": [
+        "typescript",
+        "ts"
+    ],
+    "Python": [
+        "python",
+        "python3"
+    ],
+    "Java": [
+        "java"
+    ],
+    "C": [
+        "c",
+        "c language"
+    ],
+    "C++": [
+        "c++",
+        "cpp",
+        "cplusplus"
+    ],
+    "C#": [
+        "c#",
+        "csharp"
+    ],
+    "Go": [
+        "go",
+        "golang"
+    ],
+    "SQL": [
+        "sql"
+    ],
+    "PostgreSQL": [
+        "postgres",
+        "postgresql",
+        "psql"
+    ],
+    "MySQL": [
+        "mysql"
+    ],
+    "MongoDB": [
+        "mongo",
+        "mongodb"
+    ],
+    "SQLite": [
+        "sqlite",
+        "sqlite3"
+    ],
+    "Redis": [
+        "redis"
+    ],
+    "Prisma ORM": [
+        "prisma",
+        "prisma orm"
+    ],
+    "Mongoose": [
+        "mongoose"
+    ],
+    "Docker": [
+        "docker"
+    ],
+    "Kubernetes": [
+        "kubernetes",
+        "k8s"
+    ],
+    "Git": [
+        "git"
+    ],
+    "GitHub": [
+        "github",
+        "git hub"
+    ],
+    "Linux": [
+        "linux"
+    ],
+    "Nginx": [
+        "nginx"
+    ],
+    "CI/CD": [
+        "ci/cd",
+        "cicd",
+        "ci cd"
+    ],
+    "AWS": [
+        "aws",
+        "amazon web services"
+    ],
+    "Azure": [
+        "azure",
+        "microsoft azure"
+    ],
+    "GCP": [
+        "gcp",
+        "google cloud",
+        "google cloud platform"
+    ],
+    "REST APIs": [
+        "rest",
+        "rest api",
+        "rest apis",
+        "restful api",
+        "restful apis",
+        "restful"
+    ],
+    "GraphQL": [
+        "graphql"
+    ],
+    "JWT Authentication": [
+        "jwt",
+        "jwt auth",
+        "jwt authentication",
+        "json web token",
+        "json web tokens"
+    ],
+    "FastAPI": [
+        "fastapi",
+        "fast api"
+    ],
+    "Flask": [
+        "flask"
+    ],
+    "Django": [
+        "django"
+    ],
+    "Spring Boot": [
+        "spring boot",
+        "springboot"
+    ],
+    "LangChain": [
+        "langchain"
+    ],
+    "Groq AI API": [
+        "groq",
+        "groq api",
+        "groq ai",
+        "groq ai api"
+    ],
+    "OpenAI API": [
+        "openai",
+        "openai api"
+    ],
+    "Gemini API": [
+        "gemini",
+        "gemini api",
+        "gemini ai",
+        "google gemini api"
+    ],
+    "Machine Learning": [
+        "ml",
+        "machine learning"
+    ],
+    "Postman": [
+        "postman"
+    ],
+    "Jest": [
+        "jest"
+    ],
+    "Figma": [
+        "figma"
+    ],
+    "Responsive Web Design": [
+        "responsive design",
+        "responsive web design"
+    ],
+    "Full-Stack Web Development": [
+        "full stack",
+        "full-stack",
+        "fullstack",
+        "full stack development",
+        "full-stack web development"
+    ],
+    "API Integration": [
+        "api integration",
+        "api integrations"
+    ],
+    "Rate Limiting": [
+        "rate limiting",
+        "rate limit"
+    ],
+    "Data Structures & Algorithms": [
+        "dsa",
+        "data structures and algorithms",
+        "data structures & algorithms"
+    ]
+}
